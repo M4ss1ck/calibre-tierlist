@@ -49,7 +49,8 @@ class TierMenu:
         keyboard.finalize()
 
     def _add_tiers(self, tiers: Iterable[Tier]) -> None:
-        for tier in tiers:
+        # Menu only: reverse Tier Config order. Board lanes keep Tier Config order.
+        for tier in reversed(tuple(tiers)):
             self._register(
                 self._submenu,
                 f'send-to-tier-{tier.id}',
