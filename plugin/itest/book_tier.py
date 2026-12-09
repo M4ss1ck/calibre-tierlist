@@ -81,6 +81,11 @@ def check_menu(db: Any, book_id: int) -> None:
         menu.aboutToShow.emit()
         expect(len(menu_shortcuts(gui, action)) == len(TIER_NAMES), 'rebuild left the wrong number of shortcuts')
         expect(len(gui.actions()) == live_actions, 'rebuild left stale actions holding shortcuts on the gui')
+    submenu_texts = [item.text() for item in action.tier_menu._submenu.actions()]
+    expect(
+        submenu_texts == [*reversed('SABCDF'), '', 'Clear tier'],
+        f'submenu is not in reverse Tier Config order: {submenu_texts}',
+    )
     shortcuts = menu_shortcuts(gui, action)
     tier_s = next(item for item in shortcuts.values() if item['name'] == 'Send to tier: S')
     tier_s['action'].trigger()

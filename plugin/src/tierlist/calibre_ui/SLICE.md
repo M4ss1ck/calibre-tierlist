@@ -12,7 +12,7 @@ Adapts the calibre-free core to calibre's GUI: it registers the Tier List action
 - `CalibreLibrary`, `CalibrePrefs`: the `Library` and `Prefs` port adapters.
 - `CalibreSavedSearches`: the `SavedSearches` port adapter over calibre's saved searches.
 - `CalibreCovers`: the `Covers` port adapter, encoding cover thumbnails as AVIF, WebP, or JPEG.
-- `TierMenu(action)`: the "Send to tier" submenu, the Read State menu items, and closing "Arrange board…" and "Settings…" items, rebuilt on demand; each Tier item carries a swatch of its colour.
+- `TierMenu(action)`: the "Send to tier" submenu, the Read State menu items, and closing "Arrange board…" and "Settings…" items, rebuilt on demand; each Tier item carries a swatch of its colour. The submenu lists Tiers in reverse Tier Config order (last Tier first); board Lanes keep Tier Config order.
 - `plugin_icon(plugin_name)`: the plugin's toolbar and context menu icon, `images/icon.png` in the zip, read through calibre's `get_icons`.
 - `tier_swatch(colour) -> QIcon`: a square of a Tier's colour for menu items.
 - `offer_tier_column(gui, app) -> bool`: the first-run Tier offer, and whether a column was created.
