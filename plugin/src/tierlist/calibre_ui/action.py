@@ -12,6 +12,7 @@ from ..app import TierList
 from ..compile import CompileRequest
 from . import column
 from .adapters import tier_list
+from .book_details import install_tier_label
 from .compile_dialog import CompileDialog
 from .compile_job import scope_book_ids, start_compile
 from .emblem_sync import sync_library
@@ -37,6 +38,7 @@ class TierListAction(InterfaceAction):
         self.tier_menu = TierMenu(self)
         self.qaction.triggered.connect(self.show_dialog)
         self.add_to_action_layouts()
+        install_tier_label(lambda: tier_list(self.gui.current_db))
 
     def initialization_complete(self) -> None:
         self.rebuild_menu()
