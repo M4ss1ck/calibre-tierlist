@@ -29,6 +29,7 @@ Adapts the calibre-free core to calibre's GUI: it registers the Tier List action
 - `ExportTab(admin, tiers, page, parent)`: the Import JSON… and Export JSON… buttons and the "Include Lane Order" checkbox; an import accepts a Settings Export or an old Tier Config, asks first when it drops Tiers books still hold or replaces a stored Lane Order, loads its sections into the tabs, and writes its Lane Order when Settings saves.
 - `TierTable(parent)`: the Tier rows; `tiers()` and `set_tiers()` convert to and from `Tier`s, `add()`, `remove(row)`, and `move(row, offset)` edit them.
 - `scope_book_ids(gui, scope) -> tuple[int, ...]`: the sorted book ids a Compile Scope covers.
+- `install_tier_label(app_for)`: shows the Tier label, with its description, instead of the raw Tier id in calibre's Book Details pane and popup.
 - `run_compile(app, request, template, path, log) -> str`: compiles to a file through the facade; shared by the job and the integration test.
 - `start_compile(action, request, template, path)`: runs `run_compile` in a calibre background job, then opens the HTML.
 - `sync_library(gui, db)`: syncs one library's emblems, then resets calibre's book model so they show without a restart.
@@ -45,6 +46,7 @@ Adapts the calibre-free core to calibre's GUI: it registers the Tier List action
 - `menu.py`: the `TierMenu` submenus, Read State items, the Arrange board and Settings items, and their shortcut registration.
 - `column.py`: the first-run offers and the column creation flow.
 - `compile_dialog.py`: the Compile Scope and output path dialog.
+- `book_details.py`: the Tier label calibre's Book Details pane and popup show instead of the raw Tier id.
 - `compile_job.py`: Compile Scope book ids, the background job, and opening the written file.
 - `config_widget.py`: the tabbed Settings widget: its tabs and the validating save.
 - `settings_dialog.py`: the Settings dialog the Tier List menu opens, with OK and Cancel.
